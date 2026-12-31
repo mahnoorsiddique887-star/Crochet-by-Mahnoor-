@@ -1,0 +1,189 @@
+
+<style>
+.collection {
+  padding: 70px 7%;
+  background: #f8f3eb;
+}
+.collection h2 {
+  font-family: Georgia,serif;
+  text-align: center;
+  font-size: 38px;
+  color: #38251f;
+}
+.collection .subtitle {
+  text-align: center;
+  margin: 12px 0 30px;
+  color: #907b69;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.filters button {
+  border: 1px solid #b99b77;
+  background: transparent;
+  color: #38251f;
+  padding: 10px 17px;
+  cursor: pointer;
+}
+.filters button.active,
+.filters button:hover {
+  background: #38251f;
+  color: white;
+}
+.crochet-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+.crochet-card {
+  background: #fffdf9;
+  padding: 12px;
+  border-radius: 8px;
+  transition: .3s;
+}
+.crochet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #38251f18;
+}
+.crochet-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background: #e9dccb;
+}
+.crochet-card h3 {
+  font-family: Georgia,serif;
+  font-size: 21px;
+  margin: 14px 5px 5px;
+}
+.crochet-card p {
+  font-size: 12px;
+  color: #88766a;
+  margin: 5px;
+}
+.crochet-price {
+  color: #b18b52;
+  font-weight: bold;
+  margin: 12px 5px;
+}
+.crochet-card button {
+  width: 100%;
+  padding: 13px;
+  background: #38251f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.crochet-card button:hover {
+  background: #b18b52;
+}
+@media(max-width:750px) {
+  .crochet-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:450px) {
+  .crochet-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="collection" id="collection">
+  <h2>Our Crochet Boutique</h2>
+  <p class="subtitle">
+    Beautiful handmade creations, one stitch at a time ♡
+  </p>
+
+  <div class="filters">
+    <button class="active" onclick="crochetFilter('all',this)">All</button>
+    <button onclick="crochetFilter('accessories',this)">Hair Accessories</button>
+    <button onclick="crochetFilter('winter',this)">Winter Collection</button>
+    <button onclick="crochetFilter('bags',this)">Bags</button>
+    <button onclick="crochetFilter('flowers',this)">Flowers & Gifts</button>
+  </div>
+
+  <div class="crochet-grid">
+
+    <div class="crochet-card" data-type="accessories">
+      <img src="YOUR_CROCHET_HAIRPIN_IMAGE.jpg" alt="Crochet flower hairpins">
+      <h3>Flower Crochet Hairpins</h3>
+      <p>Beautiful handmade floral hair clips.</p>
+      <div class="crochet-price">Rs. 350</div>
+      <button onclick="addCart('Flower Hairpins',350)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="winter">
+      <img src="YOUR_HAND_WARMERS_IMAGE.jpg" alt="Crochet hand warmers">
+      <h3>Cozy Hand Warmers</h3>
+      <p>Soft handmade fingerless crochet gloves.</p>
+      <div class="crochet-price">Rs. 1,400</div>
+      <button onclick="addCart('Hand Warmers',1400)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="winter">
+      <img src="YOUR_CROCHET_JACKET_IMAGE.jpg" alt="Crochet jacket">
+      <h3>Luxury Crochet Jacket</h3>
+      <p>Handcrafted statement jacket.</p>
+      <div class="crochet-price">Rs. 5,500</div>
+      <button onclick="addCart('Crochet Jacket',5500)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="winter">
+      <img src="YOUR_SCARF_IMAGE.jpg" alt="Crochet scarf">
+      <h3>Classic Crochet Scarf</h3>
+      <p>Beautiful cozy handmade scarf.</p>
+      <div class="crochet-price">Rs. 3,500</div>
+      <button onclick="addCart('Crochet Scarf',3500)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="winter">
+      <img src="YOUR_SWEATER_IMAGE.jpg" alt="Crochet sweater">
+      <h3>Dreamy Crochet Sweater</h3>
+      <p>Unique handmade crochet design.</p>
+      <div class="crochet-price">Rs. 6,500</div>
+      <button onclick="addCart('Crochet Sweater',6500)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="bags">
+      <img src="YOUR_CROCHET_BAG_IMAGE.jpg" alt="Crochet handbag">
+      <h3>Pretty Crochet Bag</h3>
+      <p>Handmade bag with beautiful stitches.</p>
+      <div class="crochet-price">Rs. 3,500</div>
+      <button onclick="addCart('Crochet Bag',3500)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="accessories">
+      <img src="YOUR_KEYCHAIN_IMAGE.jpg" alt="Crochet keychain">
+      <h3>Cute Crochet Keychains</h3>
+      <p>Little handmade gifts and charms.</p>
+      <div class="crochet-price">Rs. 750</div>
+      <button onclick="addCart('Crochet Keychain',750)">Add to Bag</button>
+    </div>
+
+    <div class="crochet-card" data-type="flowers">
+      <img src="YOUR_FLOWER_IMAGE.jpg" alt="Crochet flower bouquet">
+      <h3>Forever Crochet Flowers</h3>
+      <p>Beautiful yarn flower bouquets.</p>
+      <div class="crochet-price">Rs. 1,400</div>
+      <button onclick="addCart('Crochet Flowers',1400)">Add to Bag</button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function crochetFilter(type,btn) {
+  document.querySelectorAll('.filters button')
+    .forEach(b => b.classList.remove('active'));
+
+  btn.classList.add('active');
+
+  document.querySelectorAll('.crochet-card')
+    .forEach(card => {
+      card.style.display =
+        type === 'all' || card.dataset.type === type
+        ? '' : 'none';
+    });
+}
+</script>
